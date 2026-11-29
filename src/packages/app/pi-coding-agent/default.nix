@@ -36,6 +36,8 @@ let
             "/usr"
             "/etc"
             "/bin"
+            "/lib"
+            "/lib64"
             "/run/current-system"
             "${config.xdg.stateHome}/nix/profiles"
             "${config.home.homeDirectory}/.nix-profile"
