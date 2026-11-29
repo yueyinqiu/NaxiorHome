@@ -24,11 +24,15 @@ let
             "/etc/ssh"
           ];
 
-          bind.dev = [ "/dev/kvm" ];
+          bind.dev = [ "/dev" ];
 
-          bind.rw = [
-            "${config.home.homeDirectory}/.pi/agent"
+          bind.rw = [            
+            [
+              (sloth.mkdir sloth.appDataDir)
+              config.home.homeDirectory
+            ]
             config.my.paths.s
+            "${config.home.homeDirectory}/.pi/agent"
           ];
 
           bind.ro = [
