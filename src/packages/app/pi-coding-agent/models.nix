@@ -4,6 +4,9 @@
     defaultProvider = "tensoris";
     defaultModel = "deepseek-v4-pro-0813";
     defaultThinkingLevel = "low";
+    retry = {
+      maxRetries = 30;
+    };
   };
 
   programs.pi-coding-agent.models = {
