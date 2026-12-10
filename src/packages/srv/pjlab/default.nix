@@ -1,6 +1,6 @@
 { ... }:
 {
-  services.podman.containers.pjlab-atrust = {
+  services.podman.containers.pjlab = {
     image = "docker.io/hagb/docker-atrust";
     autoStart = false;
 
