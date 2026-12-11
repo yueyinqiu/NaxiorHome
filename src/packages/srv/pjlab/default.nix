@@ -19,7 +19,7 @@
     environment = {
       PASSWORD = "1";
       FAKE_HWADDR = "BE:D3:BD:24:71:D8";
-      PING_ADDR = "h.pjlab.org.cn";
+      PING_ADDR_URL = "https://h.pjlab.org.cn";
     };
 
     extraConfig.Container = {
