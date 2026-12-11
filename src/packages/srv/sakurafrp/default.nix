@@ -1,4 +1,4 @@
-{ config, sakurafrp-frpc, lib, ... }: {
+{ config, sakurafrp-frpc, pkgs, lib, ... }: {
   my.packages.sakurafrp-frpc = sakurafrp-frpc;
 
   xdg.configFile."sakurafrp/env.example".text = ''
@@ -8,8 +8,6 @@
   systemd.user.services.sakurafrp = {
     Unit = {
       Description = "SakuraFrp frpc client";
-      After = [ "network-online.target" ];
-      Wants = [ "network-online.target" ];
     };
     Install = {
       WantedBy = [ "default.target" ];
@@ -18,6 +16,7 @@
       RuntimeDirectory = "sakurafrp";
       WorkingDirectory = "%t/sakurafrp";
       EnvironmentFile = "${config.xdg.configHome}/sakurafrp/env";
+      ExecStartPre = [ "${pkgs.networkmanager}/bin/nm-online -q" ];
       ExecStart = lib.hm.strings.escapeSystemdExecArgs [
         "${config.my.packages.sakurafrp-frpc}/bin/frpc"
         "--no_check_update"

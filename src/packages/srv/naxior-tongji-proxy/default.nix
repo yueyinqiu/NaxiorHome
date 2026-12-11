@@ -1,4 +1,4 @@
-{ config, lib, ... }: {
+{ config, lib, pkgs, ... }: {
   xdg.configFile."naxior-tongji-proxy/env.example".text = ''
     ET_NETWORK_SECRET="XXXXXX"
   '';
@@ -11,14 +11,13 @@
   systemd.user.services.naxior-tongji-proxy-easytier = {
     Unit = {
       Description = "EasyTier network for naxior";
-      After = [ "network-online.target" ];
-      Wants = [ "network-online.target" ];
     };
     Install = {
       WantedBy = [ "default.target" ];
     };
     Service = {
       EnvironmentFile = "${config.xdg.configHome}/naxior-tongji-proxy/env";
+      ExecStartPre = [ "${pkgs.networkmanager}/bin/nm-online -q" ];
       ExecStart = lib.hm.strings.escapeSystemdExecArgs [
         "${config.my.packages.easytier}/bin/easytier-core"
         "-c"
