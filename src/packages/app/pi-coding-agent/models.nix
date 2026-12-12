@@ -4,9 +4,7 @@
     defaultProvider = "tensoris";
     defaultModel = "deepseek-v4-pro-0813";
     defaultThinkingLevel = "low";
-    retry = {
-      maxRetries = 30;
-    };
+    retry.maxRetries = 30;
   };
 
   programs.pi-coding-agent.models = {
@@ -48,6 +46,14 @@
               "text"
               "image"
             ];
+          }
+          {
+            id = "Atria-Dawn";
+            name = "Atria-Dawn";
+            contextWindow = 500000;
+            maxTokens = 65536;
+            reasoning = true;
+            input = [ "text" ];
           }
         ];
       };
