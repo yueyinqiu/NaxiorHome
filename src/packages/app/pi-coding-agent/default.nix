@@ -43,6 +43,8 @@ let
             "/lib"
             "/lib64"
             "/run/current-system"
+            "/run/opengl-driver"
+            "/run/opengl-driver-32"
             "${config.xdg.stateHome}/nix/profiles"
             "${config.home.homeDirectory}/.nix-profile"
             "${config.home.homeDirectory}/.ssh"
