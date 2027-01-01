@@ -18,6 +18,8 @@
         "--load-mode" "none"
         "-c" "131072"
         "-ngl" "99"
+        "--cache-type-k" "q8_0"
+        "--cache-type-v" "q8_0"
         "--host" "127.0.0.1"
         "--port" "30094"
       ];
