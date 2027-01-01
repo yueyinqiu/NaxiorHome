@@ -20,7 +20,7 @@
         "-ngl" "99"
         "--cache-type-k" "q8_0"
         "--cache-type-v" "q8_0"
-        "--spec-type" "mtp"
+        "--spec-type" "draft-mtp"
         "--spec-draft-hf" "unsloth/Qwen4-35B-A3B-GGUF"
         "--spec-draft-model" "MTP/mtp-Qwen4-35B-A3B-Q4_K.gguf"
         "--host" "127.0.0.1"
