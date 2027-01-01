@@ -1,0 +1,27 @@
+{
+  pkgs,
+  lib,
+  ...
+}:
+{
+  systemd.user.services.qwen4-35b-a3b = {
+    Unit = {
+      Description = "llama.cpp server (Qwen4-35B-A3B)";
+    };
+    Service = {
+      Environment = [ "HF_ENDPOINT=https://hf-mirror.com" ];
+      ExecStart = lib.hm.strings.escapeSystemdExecArgs [
+        "${pkgs.llama-cpp-cuda}/bin/llama-server"
+        "--model" "hf"
+        "--hf-repo" "unsloth/Qwen4-35B-A3B-GGUF"
+        "--tensor-split" "1,1"
+        "--n-cpu-moe" "48"
+        "-c" "131072"
+        "-ngl" "99"
+        "--host" "127.0.0.1"
+        "--port" "30094"
+      ];
+      Restart = "on-failure";
+    };
+  };
+}
