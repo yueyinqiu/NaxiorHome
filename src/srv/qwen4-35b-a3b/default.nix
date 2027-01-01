@@ -14,7 +14,7 @@
         "${llama-nix-bin.master-cuda}/bin/llama-server"
         "--hf-repo" "unsloth/Qwen4-35B-A3B-GGUF"
         "--tensor-split" "1,1"
-        "--n-cpu-moe" "28"
+        "--n-cpu-moe" "32"
         "--load-mode" "none"
         "-c" "131072"
         "-ngl" "99"
