@@ -2,6 +2,7 @@
   nixConfig = {
     extra-substituters = [
       "https://yueyinqiu.cachix.org"
+      "https://llama-nix-bin.cachix.org"
     ];
   };
 
@@ -17,6 +18,7 @@
     home-manager-vscode-server-machine-settings.url = "github:yueyinqiu/HomeManagerVscodeServerMachineSettings";
     nix-airgap.url = "github:bitbloxhub/nix-airgap";
     sakurafrp-frpc.url = "github:yueyinqiu/SakurafrpFrpcNix";
+    llama-nix-bin.url = "github:LoricAndre/llama-nix-bin";
   };
 
   outputs = inputs: {
@@ -30,6 +32,7 @@
           nixpak = inputs.nixpak;
           nix-airgap = inputs.nix-airgap.packages.${system};
           sakurafrp-frpc = inputs.sakurafrp-frpc.packages.${system}.frpc;
+          llama-nix-bin = inputs.llama-nix-bin.packages.${system};
         };
         modules = [
           inputs.home-manager-mihomo-manager.homeManagerModules.home-manager-mihomo-manager
