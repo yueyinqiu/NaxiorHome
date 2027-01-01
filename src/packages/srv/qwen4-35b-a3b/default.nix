@@ -12,7 +12,6 @@
       Environment = [ "HF_ENDPOINT=https://hf-mirror.com" ];
       ExecStart = lib.hm.strings.escapeSystemdExecArgs [
         "${llama-nix-bin.master-cuda}/bin/llama-server"
-        "--model" "hf"
         "--hf-repo" "unsloth/Qwen4-35B-A3B-GGUF"
         "--tensor-split" "1,1"
         "--n-cpu-moe" "48"
