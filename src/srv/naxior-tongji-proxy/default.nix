@@ -1,6 +1,7 @@
 { config, lib, pkgs, ... }: {
   xdg.configFile."naxior-tongji-proxy/env.example".text = ''
     ET_NETWORK_SECRET="XXXXXX"
+    ET_PEERS="p1,p2,p3"
   '';
   
   home-manager-mihomo-manager.instances.naxior-tongji-proxy = {
