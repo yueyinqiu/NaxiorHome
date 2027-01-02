@@ -39,6 +39,17 @@
         ];
       }
       {
+        id = "gpt-6.2-sol-cvp";
+        name = "gpt-6.2-sol-cvp";
+        contextWindow = 1050000;
+        maxTokens = 128000;
+        reasoning = true;
+        input = [
+          "text"
+          "image"
+        ];
+      }
+      {
         id = "gpt-6.2-sol-blue-cvp";
         name = "gpt-6.2-sol-blue-cvp";
         contextWindow = 1050000;
