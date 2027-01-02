@@ -39,8 +39,8 @@
         ];
       }
       {
-        id = "gpt-6.2-sol";
-        name = "gpt-6.2-sol";
+        id = "gpt-6.2-sol-blue-cvp";
+        name = "gpt-6.2-sol-blue-cvp";
         contextWindow = 1050000;
         maxTokens = 128000;
         reasoning = true;
@@ -50,8 +50,8 @@
         ];
       }
       {
-        id = "gpt-6.2-astra";
-        name = "gpt-6.2-astra";
+        id = "gpt-6.3-astra-blue-cvp";
+        name = "gpt-6.3-astra-blue-cvp";
         contextWindow = 1050000;
         maxTokens = 128000;
         reasoning = true;
