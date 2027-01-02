@@ -38,6 +38,28 @@
           "image"
         ];
       }
+      {
+        id = "gpt-6.2-sol";
+        name = "gpt-6.2-sol";
+        contextWindow = 1050000;
+        maxTokens = 128000;
+        reasoning = true;
+        input = [
+          "text"
+          "image"
+        ];
+      }
+      {
+        id = "gpt-6.2-astra";
+        name = "gpt-6.2-astra";
+        contextWindow = 1050000;
+        maxTokens = 128000;
+        reasoning = true;
+        input = [
+          "text"
+          "image"
+        ];
+      }
     ];
   };
 }
